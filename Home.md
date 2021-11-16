@@ -2,7 +2,7 @@
 
 It's written in a dozen different styles, by a dozen different authors, with a dozen different goals.
 
-## The Solution: _Wiki 3™_
+**The Solution: _Wiki 3™_**
 
 Unlike Wiki #2, this is a public, communal wiki; permission isn't needed to update things. That being said, please follow three simple rules:
 
