@@ -8,7 +8,9 @@ As such, the game system is split in to two parts:
 
 `Robust` is a low-level, opinionated game engine that only contains code that we expect will be used across different forks, like physics, rendering, network code, basic administration, and security features.
 
-`Content` makes up the bulk of the game, including things like clothing, atmospheric simulation, individual items, player interactions, etc. The [launcher](https://github.com/space-wizards/SS14.Launcher) is capable of loading any game based on mainline versions of `Robust` (provided they follow some security rules).
+`Content` makes up the bulk of the game, including things like clothing, atmospheric simulation, individual items, player interactions, etc.
+
+The [launcher](https://github.com/space-wizards/SS14.Launcher) is capable of loading any game `Content` based on mainline versions of `Robust` (provided they follow some security rules).
 
 ## Implementation
 
@@ -20,7 +22,7 @@ As such, the game system is split in to two parts:
 | A thing            | A set of facts about a thing    | Something that happens to a thing | An alert that something has happened |
 | Has **Components** →|← Belongs to an **Entity**        |                                    |
 |                    | Acted upon by **Systems**      → | ← Acts on **Components**            |
-|                    |                                 | Subscribes to, and published **Events** → | ← Connects **Systems** to each other |
+|                    |                                 | Subscribes to, and publishes **Events** → | ← Connects **Systems** to each other |
 
 An **Entity** is nothing more than a collection of **Components**. **Components** are only data about an **Entity**. Finally, to make things happen, **Systems** communicate via **Events** and make their changes to **Components**.
 
