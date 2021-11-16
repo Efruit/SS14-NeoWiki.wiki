@@ -39,41 +39,45 @@ Some data never needs to leave the `Client`, like the size of the game's window.
 ## `Robust` Index
 | Unit | Function | Client | Shared | Server |
 |------|----------|:------:|:------:|:------:|
-|Animations|Allows transitioning smoothly (or not) between states| ✓ | ✓ ||
+|Animations|Allows transitioning smoothly (or not) between states| ✓ | ✓ |   |
 |Audio|Provides tools and systems to manage playing sounds| ✓ | ✓ |   |
-|Configuration|Manages game configuration, mostly via **CVars**|   | ✓ | ? |
-|Console|Allows server administrators and player to interact with the game by specifying textual commands|   | ✓ | ? |
-|Containers|Provides a basic system for entities to contain other entities|   | ✓ | ? |
-|ContentPack|Loads `Content`|   | ✓ | ? |
-|Credits| TODO | ✓ |   | ? |
-|Debugging| TODO | ✓ |   | ? |
-|Enums|Contains data types that can only be a few things|   | ✓ | ? |
+|Bql|Implements the Bad Query Language, a mini-language for interacting with in-game entities and components|   |   | ✓ |
+|Configuration|Manages game configuration, mostly via **CVars**|   | ✓ |   |
+|Console|Allows server administrators and player to interact with the game by specifying textual commands|   | ✓ | ✓ |
+|Containers|Provides a basic system for entities to contain other entities|   | ✓ | ✓ |
+|ContentPack|Loads `Content`|   | ✓ |   |
+|Credits| TODO | ✓ |   |   |
+|DataMetrics| TODO |   |   | ✓ |
+|Debugging| TODO | ✓ |   | ✓ |
+|Enums|Contains data types that can only be a few things|   | ✓ |   |
 |Exceptions|Contains some helpers for managing Exceptions, and Exceptions used elsewhere|   | ✓ | ? |
-|GameController| TODO | ✓ |   | ? |
-|GameObjects|Implements [ECS and the Event bus](#ECS)|   | ✓ | ? |
-|GameStates|Holds some intermediate data| ✓ | ✓ | ? |
-|Graphics| TODO | ✓ |   | ? |
-|Input|Reads and responds to input, like mouse clicks and button presses| ✓ | ✓ | ? |
-|IoC|Implements [Inversion of Control](#IoC)| ? | ✓ | ? |
-|Localization|Manages the access to, and formatting of strings in different languages|   | ✓ | ? |
-|Log|Provides a way to display diagnostic messages to the user or administrator| ✓ | ✓ | ? |
-|Map|Manages the game maps, which are "grids" of "tiles"| ✓ | ✓ | ? |
-|Math|Provides helpers for various common mathematics operations and structures|   | ✓ | ? |
-|Network|Contains the code to synchronize `Clients` and `Servers` over the network|   | ✓ | ? |
-|Noise|Provides specialized random noise functions|   | ✓ | ? |
-|Physics|Implements in-game physics| ✓ | ✓ | ? |
-|Player|Provides a way to specify players for other code to act on, and data structures related to player sessions| ✓ | ✓ | ? |
-|Players|Implements data structures to manage player connections|   | ✓ | ? |
-|Prototypes|Provides a system to create a basic version of an Entity which can then be loaded and used in the game| ✓ | ✓ | ? |
-|Random|Provides some helpers for generating random data|   | ✓ | ? |
-|Reflection|Manages access to the game's own internal data while running| ✓ | ✓ | ? |
-|ResourceManagement| TODO | ✓ |   | ? |
-|Sandboxing|Limits `Content` to using safe, pre-approved functions and libraries|   | ✓ | ? |
-|Serialization|Transforms in-game data to and from various other formats| ✓ | ✓ | ? |
-|Scripting|Allows new code to be run by administrators without having to recompile the game|   | ✓ | ? |
-|State| TODO | ✓ |   | ? |
-|Timing|Manages the passage of time within the game, and provides helpers thereabout| ✓ | ✓ | ? |
-|UserInterface|Defines the UI system, and widgets to be used therein| ✓ |   | ? |
-|Utility|Provides miscellaneous data structures and functions that don't fall in to any of the other categories| ✓ | ✓ | ? |
-|ViewVariables|Allows administrators to interact with entities and components| ✓ | ✓ | ? |
-|WebViewHook| TODO | ✓ |   | ? |
+|GameController| TODO | ✓ |   |   |
+|GameObjects|Implements [ECS and the Event bus](#ECS)|   | ✓ | ✓ |
+|GameStates|Holds some intermediate data| ✓ | ✓ | ✓ |
+|Graphics| TODO | ✓ |   |   |
+|Input|Reads and responds to input, like mouse clicks and button presses| ✓ | ✓ |   |
+|IoC|Implements [Inversion of Control](#IoC)|   | ✓ |   |
+|Localization|Manages the access to, and formatting of strings in different languages|   | ✓ |   |
+|Log|Provides a way to display diagnostic messages to the user or administrator| ✓ | ✓ | ✓ |
+|Map|Manages the game maps, which are "grids" of "tiles"| ✓ | ✓ | ✓ |
+|Maps|Handles loading/saving maps on the server|   |   | ✓ |
+|Math|Provides helpers for various common mathematics operations and structures|   | ✓ |   |
+|Network|Contains the code to synchronize `Clients` and `Servers` over the network|   | ✓ |   |
+|Noise|Provides specialized random noise functions|   | ✓ |   |
+|Physics|Implements in-game physics| ✓ | ✓ | ✓ |
+|Player|Provides a way to specify players for other code to act on, and data structures related to player sessions| ✓ | ✓ | ✓ |
+|Players|Implements data structures to manage player connections|   | ✓ |   |
+|Prototypes|Provides a system to create a basic version of an Entity which can then be loaded and used in the game| ✓ | ✓ | ✓ |
+|Random|Provides some helpers for generating random data|   | ✓ |   |
+|Reflection|Manages access to the game's own internal data while running| ✓ | ✓ | ✓ |
+|ResourceManagement| TODO | ✓ |   |   |
+|Sandboxing|Limits `Content` to using safe, pre-approved functions and libraries|   | ✓ |   |
+|Serialization|Transforms in-game data to and from various other formats| ✓ | ✓ |   |
+|Scripting|Allows new code to be run by administrators without having to recompile the game|   | ✓ | ✓ |
+|ServerStatus| TODO |   |   | ✓ |
+|State| TODO | ✓ |   |   |
+|Timing|Manages the passage of time within the game, and provides helpers thereabout| ✓ | ✓ |   |
+|UserInterface|Defines the UI system, and widgets to be used therein| ✓ |   |   |
+|Utility|Provides miscellaneous data structures and functions that don't fall in to any of the other categories| ✓ | ✓ | ✓ |
+|ViewVariables|Allows administrators to interact with entities and components| ✓ | ✓ | ✓ |
+|WebViewHook| TODO | ✓ |   |   |
